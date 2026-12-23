@@ -2800,3 +2800,17 @@ body:not(.open) #menu {
   width: 21.822917%;
   height: 12.777778%;
 }
+
+@media (min-aspect-ratio: 3/5) and (max-aspect-ratio: 1/1) {
+  #rush .poster {
+    top: 31%;
+    width: 78svh;
+  }
+  #rush .shade {
+    background: linear-gradient(0deg, #f8f5f0 45%, transparent 53%, transparent 85%, #f8f5f0f2);
+  }
+  #fracture .shade {
+    background: linear-gradient(0deg, #070609 45%, transparent 56%, transparent 83%, #090708db);
+  }
+}
+
