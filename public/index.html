@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#09080a" />
+    <meta
+      name="description"
+      content="Токийский гуль. История Кена Канеки в двадцати интерактивных главах по манге Суи Исиды."
+    />
+    <title>Tokyo Ghoul — История Кена Канеки</title>
+    <link rel="icon" href="flower.svg" />
+    <link rel="preload" href="art/kaneki.jpg" as="image" />
+    <link rel="preload" href="fonts/mancyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="mono" color-interpolation-filters="sRGB">
+          <feColorMatrix
+            values="-.09 .59 .65 0 -.14   -.09 .59 .65 0 -.15   -.09 .59 .65 0 -.15   0 0 0 1 0"
+          />
+        </filter>
+        <filter id="crimson" color-interpolation-filters="sRGB">
+          <feColorMatrix values="1.18 -.16 -.02 0 0   -.2 .96 .24 0 0   -.07 .8 .27 0 0   0 0 0 1 0" />
+        </filter>
+        <path
+          id="arrow"
+          d="M2 12h25m-8-8 8 8-8 8"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.45"
+          stroke-linejoin="round"
+        />
+      </defs>
+    </svg>
+    <main id="story" aria-label="Токийский гуль">
+      <div id="stage">
+        <section id="prologue" class="frame active" aria-label="Пролог">
+          <div class="backdrop"></div>
+          <div class="poster">
+            <img
+              src="art/kaneki.jpg"
+              fetchpriority="high"
+              alt="Кен Канеки с алым глазом и белыми волосами"
+            />
+            <div class="spot"></div>
+          </div>
+          <div class="shade"></div>
+        </section>
+        <section id="district" class="frame light" aria-label="20-й район" aria-hidden="true">
+          <div class="poster">
+            <img src="art/district.jpg" alt="Канеки, Хидэ и книги в воздухе" />
+            <div class="spot"></div>
+          </div>
+          <div class="shade"></div>
+        </section>
+        <section id="encounter" class="frame" aria-label="Встреча" aria-hidden="true">
+          <div class="poster">
+            <img src="art/rize.jpg" alt="Ризе Камиширо обнимает Канеки" />
+            <div class="spot"></div>
+          </div>
+          <div class="shade"></div>
+        </section>
+        <section id="surgery" class="frame" aria-label="Операция" aria-hidden="true">
+          <div class="poster">
+            <img src="art/surgery.jpg" alt="Силуэт на кукольных нитях" />
+            <div class="spot"></div>
+          </div>
+          <div class="shade"></div>
+        </section>
+        <section id="hunger" class="frame" aria-label="Первый голод" aria-hidden="true">
+          <div class="poster">
+            <img src="art/hunger.jpg" alt="Канеки в профиль, один глаз горит красным" />
+          </div>
+          <div class="shade"></div>
+        </section>
+        <section id="touka" class="frame light" aria-label="Тоука Киришима" aria-hidden="true">
+          <div class="poster">
+            <img src="art/touka.jpg" alt="Тоука с расправленным крылом укаку" />
+            <div class="spot"></div>
+          </div>
+          <div class="shade"></div>
+        </section>
+        <section id="mask" class="frame" aria-label="Маска" aria-hidden="true">
+          <div class="poster">
+            <img src="art/mask.jpg" alt="Канеки в маске с молнией на обложке главы 20" />
+            <div class="spot"></div>
+          </div>
+          <div class="shade"></div>
+        </section>
+        <section id="aogiri" class="frame" aria-label="Аогири" aria-hidden="true">
+          <div class="poster">
+            <img src="art/aogiri.jpg" alt="Аято, Ямори и другие гули «Аогири»" />
+            <div class="spot"></div>
+          </div>
+          <div class="shade"></div>
+        </section>
+        <section id="count" class="frame light" aria-label="Тысяча минус семь" aria-hidden="true">
+          <div class="poster">
+            <img src="art/chair.jpg" alt="Канеки на стуле посреди шахматного пола" />
+          </div>
+          <aside class="memory" aria-hidden="true"><img src="art/voice.png" alt="" /></aside>
+          <div class="shade"></div>
+        </section>
+        <section id="visitor" class="frame light" aria-label="Голос Ризе" aria-hidden="true">
+          <div class="poster">
+            <img src="art/visitor.jpg" alt="Ризе приподнимает голову Канеки за подбородок" />
+          </div>
+          <div class="shade"></div>
+        </section>
+        <section id="fracture" class="frame" aria-label="Мой голос" aria-hidden="true">
+          <div class="poster"><img src="art/fracture.jpg" alt="Канеки сжимает лицо ладонями" /></div>
+          <div class="shade"></div>
+        </section>
+        <section id="ghoul" class="frame" aria-label="Я — гуль" aria-hidden="true">
+          <div class="poster">
+            <img src="art/ghoul.jpg" alt="Портрет Канеки с белыми волосами в профиль" />
+          </div>
+          <div class="shade"></div>
+        </section>
+        <section id="departure" class="frame" aria-label="Уход" aria-hidden="true">
+          <div class="poster">
+            <img src="art/departure.jpg" alt="Канеки, Хинами, Бандзё и Цукияма" />
+            <div class="spot"></div>
+          </div>
+          <div class="shade"></div>
+        </section>
+        <section id="rush" class="frame light" aria-label="Четыре клинка" aria-hidden="true">
+          <div class="poster"><img src="art/rush.jpg" alt="Канеки опирается на кагуне перед рывком" /></div>
+          <div class="shade"></div>
+        </section>
+        <section id="centipede" class="frame" aria-label="Сколопендра" aria-hidden="true">
+          <div class="poster">
+            <img src="art/kakuja.jpg" alt="Канеки с неполной какудзя в форме сколопендры" />
+          </div>
+          <div class="shade"></div>
+        </section>
+        <section id="siege" class="frame light" aria-label="Осада Антейку" aria-hidden="true">
+          <div class="poster">
+            <img src="art/siege.jpg" alt="Воспоминание о смене Канеки и Тоуки в «Антейку»" />
+            <div class="spot"></div>
+          </div>
+          <div class="shade"></div>
+        </section>
+        <section id="route" class="frame" aria-label="Путь V14" aria-hidden="true">
+          <div class="poster"><img src="art/route.png" alt="Канеки замечает знак V14 в коридоре" /></div>
+          <div class="shade"></div>
+        </section>
+        <section id="flowers" class="frame light" aria-label="Поле цветов" aria-hidden="true">
+          <div class="poster"><img src="art/flowers.webp" alt="Две фигуры в поле белых цветов" /></div>
+          <div class="shade"></div>
+        </section>
+        <section id="reaper" class="frame" aria-label="Белый жнец" aria-hidden="true">
+          <div class="panel"><img src="art/white.jpg" alt="Взгляд Канеки" /></div>
+          <div class="poster"><img src="art/arima.jpg" alt="Удар Аримы" /></div>
+          <div class="shade"></div>
+        </section>
+        <section id="silence" class="frame light" aria-label="Последний свет" aria-hidden="true">
+          <div class="poster"><img src="art/lilies.jpg" alt="Ослепший Канеки лежит среди лилий" /></div>
+          <div class="shade"></div>
+        </section>
+        <canvas id="space" aria-hidden="true"></canvas>
+        <canvas id="weather" aria-hidden="true"></canvas>
+        <div class="vignette"></div>
+        <div id="copy" data-scene="prologue" aria-live="polite" aria-atomic="true">
+          <div class="label overline">
+            <i></i><span id="chapter">Глава 01</span><b></b><span id="name">Пролог</span>
+          </div>
+          <h1 id="title"><span>TOKYO</span><span>GHOUL</span></h1>
+          <p id="line">Если бы обо мне написали роман,<br />это была бы трагедия.</p>
+        </div>
+        <div class="grain"></div>
+        <canvas id="cut" aria-hidden="true"></canvas>
+      </div>
+    </main>
+    <div id="contents" role="dialog" aria-label="Главы" aria-hidden="true" inert>
+      <div id="picker"></div>
+      <div class="credits">
+        По манге Суи Исиды <span>東京喰種</span> <a href="sources.html">Источники</a>
+      </div>
+    </div>
+    <dialog id="reader" aria-labelledby="reading-title">
+      <div class="sheet">
+        <div class="bookmark">
+          <span class="chapter-name label"></span>
+          <button class="dismiss" aria-label="Закрыть историю">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 4L20 20 M20 4L4 20" stroke="currentColor" stroke-width="1.5" />
+            </svg>
+          </button>
+        </div>
+        <div class="reading" aria-live="polite">
+          <h2 id="reading-title"></h2>
+          <article></article>
+        </div>
+        <div class="turn">
+          <button class="earlier" aria-label="Читать предыдущую главу">
+            <svg viewBox="0 0 30 24"><use href="#arrow" /></svg>
+          </button>
+          <span class="folio label"></span>
+          <button class="later" aria-label="Читать следующую главу">
+            <svg viewBox="0 0 30 24"><use href="#arrow" /></svg>
+          </button>
+          <button class="return label">К сцене</button>
+        </div>
+      </div>
+    </dialog>
+    <header>
+      <div id="home"><img src="flower.svg" alt="" /><span lang="ja">東京喰種</span></div>
+      <div class="tools">
+        <button class="label" id="sound" title="Звук" aria-pressed="false" aria-label="Включить звук">
+          <i class="wave"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i
+          ><span>Звук <em>выкл</em></span>
+        </button>
+        <i class="divider"></i>
+        <button class="label" id="read" title="История" aria-label="Читать историю" aria-haspopup="dialog">
+          <svg
+            viewBox="0 0 24 22"
+            width="22"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.3"
+            stroke-linejoin="round"
+          >
+            <path d="M12 5Q8 2 1.5 3v15Q8 17 12 20Q16 17 22.5 18V3Q16 2 12 5V20" />
+          </svg>
+          <span>История</span>
+        </button>
+        <button class="label" id="menu" aria-label="Главы" aria-expanded="false" aria-controls="contents">
+          <span>Главы</span><i></i>
+        </button>
+      </div>
+    </header>
+  </body>
+</html>
