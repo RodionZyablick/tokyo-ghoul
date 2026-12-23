@@ -4,13 +4,24 @@ import { readFileSync, existsSync } from 'node:fs'
 import { chapters } from './src/chapters.js'
 import { cuts } from './src/cuts.js'
 import { story } from './src/story.js'
-import { blinkAt } from './src/eyelids.js'
+import { blinkAt, hungryEyes } from './src/eyelids.js'
 const read = (name) => readFileSync(new URL(name, import.meta.url), 'utf8')
 const html = read('dist/index.html'),
   css = read('dist/style.css')
 const list = [...html.matchAll(/<section\s+id="([a-z]+)"/g)].map((m) => m[1])
-assert.equal(list.length, 20)
-assert.deepEqual(list.slice(-4), ['route', 'flowers', 'reaper', 'silence'])
+assert.equal(list.length, 24)
+assert.deepEqual(list.slice(-10), [
+  'lab',
+  'centipede',
+  'bridge',
+  'siege',
+  'hide',
+  'route',
+  'flowers',
+  'clash',
+  'reaper',
+  'silence',
+])
 assert.ok(!html.includes('class="rail"') && !html.includes('<footer>'))
 assert.deepEqual(list, Object.keys(story))
 
@@ -25,6 +36,7 @@ for (const [i, id] of list.entries()) {
   assert.ok(story[id]?.length === 2 && story[id].every((v) => v.length > 50), id)
   assert.equal(chapters[i].line.length, 2)
 }
+assert.ok(html.includes('href="https://rodionzyablick.github.io/Portfolio/#tokyo-ghoul"'))
 const assets = [...html.matchAll(/(?:src|href)="([^"#]+)"/g), ...css.matchAll(/url\(([^#)]+)\)/g)].map(
   (m) => m[1],
 )
@@ -42,9 +54,41 @@ if (existsSync(single)) {
   assert.ok(!page.includes('url(fonts/'))
   assert.equal(page.match(/<section\s+id="/g).length, list.length)
 }
+// Record the actual eye aperture for a full hunger cycle without a browser.
+// The pupil can move, but no lid should cover the painted eye at any time.
+const oldPath = globalThis.Path2D
+globalThis.Path2D = class {
+  constructor(d) {
+    this.d = d
+  }
+}
+try {
+  const noop = () => {}
+  const clips = []
+  const g = {
+    save: noop,
+    restore: noop,
+    fill: noop,
+    stroke: noop,
+    beginPath: noop,
+    arc: noop,
+    moveTo: noop,
+    lineTo: noop,
+    drawImage: noop,
+    fillRect: noop,
+    clip: (path) => clips.push(path.d),
+    createRadialGradient: () => ({ addColorStop: noop }),
+  }
+  for (let i = 0; i < 344; i++) hungryEyes(g, {}, i / 60, 0, 0, 0.9, 0.4, 0)
+  assert.equal(clips.length, 344)
+  assert.equal(new Set(clips).size, 1)
+  assert.ok(clips[0].startsWith('M1594,237C1631,198,1706,211,1752,276'))
+} finally {
+  if (oldPath) globalThis.Path2D = oldPath
+  else delete globalThis.Path2D
+}
 // A full blink must hold shut, including on a 24 Hz display.
 for (const [time, hold] of [
-  [1.83, 0.052],
   [2.7, 0.066],
   [3.37, 0.073],
 ]) {

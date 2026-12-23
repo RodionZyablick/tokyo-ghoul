@@ -60,7 +60,7 @@ function operation(g, img, t) {
 
 function hunger(g, img, t, px, py) {
   // Local exposure sheet. The head moves first, then the jaw drops, then
-  // the kakugan flares. The two eyelids have different closing times.
+  // the kakugan flares. Both eyes remain open.
   const b = t % 5.72,
     draw = smooth(0.32, 1.76, b) - smooth(3.45, 5.59, b)
   const shudder = peak(b, 2.28, 0.67) * sin(b * 37)

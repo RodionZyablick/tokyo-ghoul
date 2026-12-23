@@ -23,12 +23,6 @@ const right = [
   [420, 311, 454, 316],
   [425, 303, 452, 305],
 ]
-const far = [
-  [1532, 146, 1572, 139],
-  [1535, 118, 1562, 112],
-  [1541, 152, 1566, 155],
-  [1541, 149, 1566, 150],
-]
 const near = [
   [1594, 237, 1752, 276],
   [1631, 198, 1706, 211],
@@ -50,7 +44,7 @@ function lid(g, eye, close, paintEye, weight = 1) {
   g.save()
   // Underpainting covers ink and screen tone all the way to the eye corners.
   // Both lids occlude the same unscaled drawing, including the catchlight.
-  g.fillStyle = eye === near || eye === far ? '#171517' : '#050406'
+  g.fillStyle = eye === near ? '#171517' : '#050406'
   g.lineWidth = 2 * weight
   g.strokeStyle = g.fillStyle
   g.fill(outer)
@@ -124,26 +118,16 @@ export function surgeonEyes(g, img, t, look, breath) {
 }
 
 export function hungryEyes(g, img, t, px, py, draw, take, shudder) {
-  const blink = (s) => max(blinkAt(s, 1.83, 0.052), blinkAt(s, 4.94, 0.088, 1.16))
-  const close = blink(t),
-    cx = 1691 + px * 5 - 5 * draw + 2.7 * shudder,
+  // The stare stays open throughout the inhale, including the distant eye.
+  const cx = 1691 + px * 5 - 5 * draw + 2.7 * shudder,
     cy = 275 + py * 4 + draw * 3
-  const glare = (0.62 + 0.23 * sin(t * 3.45) + take * 0.18) * (1 - close)
-  lid(
-    g,
-    far,
-    blink(t + 0.013),
-    () => {
-      g.drawImage(img, 1528, 110, 52, 53, 1528, 110, 52, 53)
-    },
-    1.24,
-  )
+  const glare = 0.62 + 0.23 * sin(t * 3.45) + take * 0.18
   g.fillStyle = '#1a1618'
   g.fill(new Path2D('M1595 239 Q1586 274 1603 307 L1641 301 Q1619 262 1595 239'))
   lid(
     g,
     near,
-    close,
+    0,
     () => {
       g.drawImage(img, 1570, 200, 210, 143, 1570, 200, 210, 143)
       glow(g, 1691, 275, 62, '#150f10', 1)

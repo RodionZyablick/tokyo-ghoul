@@ -70,7 +70,7 @@ function setMenu(show) {
 function arrive() {
   if (motion.matches) return
   const fade = { duration: 555, easing: 'cubic-bezier(.16,.82,.22,1)', fill: 'backwards' }
-  const parts = all('#copy .overline,#title span,#line,#subtract')
+  const parts = all('#copy .overline,#title span,#line,#subtract,#ending')
   parts.forEach((n, i) => {
     const anim = n.animate(
       [
@@ -221,6 +221,7 @@ function resize() {
   weather.resize()
   if (page >= 0) refresh(true)
 }
+$('#replay').onclick = () => go(0, 1)
 menu.onclick = () => setMenu(!inMenu)
 sound.onclick = async () => {
   const enabled = await audio.toggle()
@@ -304,7 +305,7 @@ addEventListener('keydown', (e) => {
   if (inMenu) {
     if (e.key === 'Escape') setMenu(false)
     if (e.key.startsWith('Arrow')) {
-      const stride = innerWidth <= innerHeight ? 4 : 5
+      const stride = innerWidth <= innerHeight ? 4 : 6
       const d = (/Down|Right/.test(e.key) ? 1 : -1) * (/Down|Up/.test(e.key) ? stride : 1),
         index = pickerItems.indexOf(document.activeElement)
       pickerItems[index < 0 ? page : (index + d + total) % total].focus()
@@ -318,6 +319,7 @@ addEventListener('keydown', (e) => {
   else if (e.key === 'Home') go(0)
   else if (e.key === 'End') go(total - 1)
   else if (e.shiftKey && /^Digit[0-9]$/.test(e.code)) go(9 + (Number(e.code.at(-1)) || 10))
+  else if (e.shiftKey && /^Key[QWER]$/.test(e.code)) go(20 + 'QWER'.indexOf(e.code.at(-1)))
   else if (/^[0-9]$/.test(e.key)) go((Number(e.key) || 10) - 1)
   else return
   e.preventDefault()

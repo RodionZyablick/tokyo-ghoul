@@ -1,3 +1,4 @@
+import { atmosphere } from './atmosphere.js'
 import { loopArt } from './loops.js'
 import { detail } from './details.js'
 import { petals } from './petals.js'
@@ -98,8 +99,9 @@ export function air(canvas) {
   function draw(t, id, px, py) {
     ctx.clearRect(0, 0, w, h)
     const white = id === 'flowers' || id === 'silence' || id === 'visitor',
-      light = white || ['district', 'count', 'touka', 'siege', 'rush'].includes(id),
-      rainy = id === 'encounter'
+      light = white || ['district', 'count', 'touka', 'siege', 'rush', 'hide', 'clash'].includes(id),
+      rainy = id === 'encounter' || id === 'bridge'
+    atmosphere(ctx, id, t, w, h, px, py, dust, bloom, leaf)
     if (id === 'prologue' || id === 'mask') {
       bloom(
         w * 0.945 + px * 13,

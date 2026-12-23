@@ -85,6 +85,10 @@ export class Score {
       mask: 46.25,
       count: 43.65,
       visitor: 43.65,
+      lab: 30.87,
+      bridge: 49,
+      hide: 58.27,
+      clash: 41.2,
       route: 32.7,
       silence: 55,
       ghoul: 51.91,
@@ -93,7 +97,7 @@ export class Score {
       flowers: 65.4,
     }[id]
     this.drones.forEach(({ osc, hz }) => osc.frequency.setTargetAtTime(hz * this.root, t, 0.18))
-    this.wind.frequency.setTargetAtTime(id === 'encounter' ? 3700 : 480, t, 0.6)
+    this.wind.frequency.setTargetAtTime(id === 'encounter' || id === 'bridge' ? 3700 : 480, t, 0.6)
   }
   cut(scene) {
     if (!this.enabled) return
@@ -106,7 +110,7 @@ export class Score {
     f.type = 'bandpass'
     f.Q.value = 0.8
     f.frequency.setValueAtTime(140, t)
-    const blade = scene === 'reaper' || scene === 'mask'
+    const blade = scene === 'reaper' || scene === 'mask' || scene === 'clash'
     f.frequency.exponentialRampToValueAtTime(
       blade ? 5700 : scene === 'flowers' ? 840 : 1700,
       t + (blade ? 0.18 : 0.27),
@@ -119,7 +123,7 @@ export class Score {
     n.start(t)
     n.stop(t + 1)
     this.tone(t + 0.28, blade ? 39 : 48, 0.19, 1.05)
-    if (['flowers', 'silence', 'visitor', 'touka', 'district', 'siege'].includes(scene))
+    if (['flowers', 'hide', 'silence', 'visitor', 'touka', 'district', 'siege'].includes(scene))
       [2, 4, 6, 9].forEach((harmonic, i) =>
         this.tone(t + 0.4 + i * 0.088, 65.4 * harmonic, 0.065 / (1 + i * 0.5), 3.6),
       )

@@ -8,6 +8,10 @@ const rand = (i) => {
   return n - floor(n)
 }
 export const cuts = {
+  lab: ['shutters', 1120, 'black'],
+  bridge: ['parting', 1370, 'paper'],
+  hide: ['water', 1460, 'paper'],
+  clash: ['crossfire', 790, 'carmine'],
   fracture: ['fingers', 1040, 'black'],
   rush: ['dash', 851, 'paper'],
   district: ['pages', 1030, 'paper'],
@@ -104,6 +108,32 @@ function mapTimes(m, kind, dir) {
       const d = sqrt((u * u * w * w + v * v * h * h) / (w * w + h * h)) * 2
       let a, b
       switch (kind) {
+        case 'shutters': {
+          const slat = y * 9 - 0.8 * u
+          const edge = slat - floor(slat)
+          a = 0.04 + edge * 0.42 + 0.46 * y + 0.048 * n
+          b = 0.1 + (1 - edge) * 0.44 + 0.37 * x + 0.036 * streak
+          break
+        }
+        case 'parting': {
+          const spine = abs(u + 0.12 * v + 0.024 * n)
+          a = 0.88 - 1.38 * spine + 0.08 * sin(8 * y)
+          b = 0.055 + 1.5 * spine + 0.05 * n + 0.06 * rand(floor(x * 83))
+          break
+        }
+        case 'water': {
+          const wave = 0.032 * sin(19 * x + 7 * y) + 0.014 * sin(97 * x) + 0.014 * streak
+          const r = sqrt((u - 0.19) ** 2 + (v - 0.08) ** 2 * 2)
+          a = 0.89 - 0.76 * y + wave + 0.11 * n
+          b = 0.11 + 0.72 * r + 0.063 * sin(51 * r) + wave
+          break
+        }
+        case 'crossfire': {
+          const blade = min(abs(x + y - 1.13), abs(x - 0.81 * y - 0.15))
+          a = 0.05 + blade * 1.28 + 0.13 * (1 - x) + 0.08 * n
+          b = 0.09 + 0.78 * (1 - x) + 0.24 * v + 0.1 * streak + 0.065 * n
+          break
+        }
         case 'fingers': {
           const sweep = x + 0.25 * v - 0.095 * sin(y * 3.51)
           const p = sweep * 8

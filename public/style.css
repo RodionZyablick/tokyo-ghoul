@@ -2748,7 +2748,7 @@ body:not(.open) #menu {
   font-size: min(6.6vw, 13svh);
 }
 #picker {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: min(0.5vw, 0.86svh);
 }
 #picker button {
@@ -2765,7 +2765,7 @@ body:not(.open) #menu {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   #picker button {
-    height: 13.2svh;
+    height: 11.2svh;
     padding: 1.25vw;
   }
   #picker .label {
@@ -2814,3 +2814,244 @@ body:not(.open) #menu {
   }
 }
 
+/* The lower laboratory and the bridge. Leave the original gutters in view. */
+#lab,
+#bridge {
+  background: #09080a;
+}
+#lab .poster,
+#bridge .poster {
+  width: 60vw;
+  height: auto;
+  left: 42%;
+  top: 49%;
+  transform: translateY(-50%);
+  aspect-ratio: 2920/2135;
+  mask-image: linear-gradient(0deg, transparent 0%, black 27%, black 86%, transparent 100%);
+}
+#lab .poster {
+  clip-path: polygon(5% 0, 100% 0, 100% 100%, 0 100%, 1.3% 74%, 3.8% 73%, 1.5% 71%);
+}
+#lab .poster img {
+  filter: contrast(1.2) brightness(0.85);
+}
+#lab .shade {
+  background:
+    linear-gradient(87deg, #09080a 19%, transparent 51%),
+    linear-gradient(0deg, #080609 3%, transparent 36%, transparent 68%, #080508e8),
+    radial-gradient(ellipse at 45% 105%, #b10018aa, transparent 47%);
+}
+#bridge .poster {
+  aspect-ratio: 1200/752;
+  left: 40%;
+  width: 61vw;
+  top: 51%;
+  mask-image: linear-gradient(0deg, transparent, black 22%, black 73%, transparent);
+}
+#bridge img {
+  filter: grayscale(1) brightness(1.13) contrast(1.16);
+}
+#bridge .shade {
+  background:
+    linear-gradient(90deg, #09080a 18%, #09080aee 38%, transparent 53%),
+    linear-gradient(0deg, #08060ae8 8%, #14112733 42%, transparent 63%, #090809e8 93%),
+    radial-gradient(ellipse at 84% 94%, #bd001a77, transparent 49%);
+}
+#copy:is([data-scene='lab'], [data-scene='bridge'], [data-scene='clash'], [data-scene='hide']) #title {
+  font-size: min(7.45vw, 14.1svh);
+}
+#hide {
+  background: #f9f6ef;
+}
+#hide .poster {
+  left: 49%;
+  width: min(49vw, 82svh);
+  top: 47%;
+  height: auto;
+  aspect-ratio: 486/607;
+  transform: translateY(-50%);
+  mix-blend-mode: multiply;
+  mask-image: linear-gradient(90deg, transparent, #000 21%, #000 75%, transparent);
+}
+#hide .shade {
+  background:
+    linear-gradient(180deg, #f9f6ef, transparent 26%, transparent 69%, #0d0a0f 91%),
+    linear-gradient(90deg, #f9f6ef 18%, transparent 59%),
+    radial-gradient(ellipse at 82% 9%, #fbdba640, transparent 64%);
+}
+#copy[data-scene='hide'] #title {
+  color: var(--accent);
+}
+#clash {
+  background: #fff;
+}
+#clash .poster {
+  left: 15%;
+  width: max(96vw, 178svh);
+  height: auto;
+  aspect-ratio: 1192/670;
+  top: 50%;
+  transform: translateY(-50%);
+}
+#clash img {
+  filter: saturate(1.35) contrast(1.09);
+}
+#clash .shade {
+  background:
+    linear-gradient(90deg, #fff 20%, transparent 48%),
+    linear-gradient(0deg, #120708e3, transparent 13%, transparent 86%, #fffbf8a1);
+}
+#copy[data-scene='clash'] {
+  top: 45%;
+}
+#ending {
+  display: none;
+  align-items: center;
+  gap: 1.8em;
+  pointer-events: auto;
+  margin-top: min(2.6vh, 28px);
+  text-transform: uppercase;
+  font:
+    800 clamp(10px, 0.79vw, 15px) / 1 Man,
+    sans-serif;
+  letter-spacing: 0.15em;
+}
+#copy[data-scene='silence'] #ending {
+  display: flex;
+}
+#ending :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.64em;
+  min-height: 40px;
+  text-transform: inherit;
+  letter-spacing: inherit;
+}
+#ending a {
+  color: #a50d20;
+}
+#ending a svg {
+  width: 1.25em;
+  height: 1.25em;
+}
+#ending button:before {
+  content: '';
+  width: 1.8em;
+  height: 1px;
+  background: currentColor;
+}
+#ending :is(button, a):hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+@media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 3/2) {
+  #clash .poster {
+    width: 113vw;
+    left: 7%;
+    top: 53%;
+  }
+  #clash .shade {
+    background:
+      linear-gradient(90deg, #fff 18%, transparent 49%),
+      linear-gradient(0deg, #12090c 23%, transparent 38%, transparent 72%, white 94%);
+  }
+  #clash .poster {
+    mask-image: linear-gradient(0deg, transparent, #000 20%, #000 95%, transparent);
+  }
+  #copy:is([data-scene='lab'], [data-scene='bridge'], [data-scene='clash'], [data-scene='hide']) #line {
+    max-width: 37vw;
+  }
+}
+@media (min-aspect-ratio: 19/10) {
+  #clash .poster {
+    left: 15%;
+    width: 96vw;
+  }
+  #clash .shade {
+    background:
+      linear-gradient(90deg, #fff 20%, transparent 49%),
+      linear-gradient(0deg, #1b070acc, transparent 13%, transparent 81%, #fffbf8cc);
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  #lab .poster,
+  #bridge .poster {
+    width: 107vw;
+    left: -3.5%;
+    top: 33%;
+    clip-path: none;
+  }
+  #lab .shade,
+  #bridge .shade {
+    background: linear-gradient(
+      0deg,
+      #080609 35%,
+      transparent 61%,
+      transparent 76%,
+      #09080aae 89%,
+      #09080a 100%
+    );
+  }
+  #copy:is([data-scene='lab'], [data-scene='bridge'], [data-scene='hide']) {
+    bottom: 9%;
+    top: auto;
+    color: #fff;
+  }
+  #copy:is([data-scene='lab'], [data-scene='bridge'], [data-scene='clash'], [data-scene='hide']) #title {
+    font-size: min(14vw, 8svh);
+  }
+  #hide .poster {
+    left: 50%;
+    top: 33%;
+    width: min(102vw, 56svh);
+    transform: translate(-50%, -50%);
+    mask-image: radial-gradient(ellipse 53% 72%, black 56%, transparent);
+  }
+  #hide .shade {
+    background: linear-gradient(180deg, #f9f6ef 2%, transparent 23%, transparent 36%, #0e0a11 60%);
+  }
+  #stage #copy[data-scene='hide'] {
+    color: #fdf8f1;
+    --accent: #ff2a43;
+  }
+  #clash .poster {
+    top: auto;
+    bottom: 0;
+    left: 52%;
+    width: max(146vw, 105svh);
+    transform: translateX(-54%);
+  }
+  #clash .shade {
+    background: linear-gradient(180deg, #fff 37%, transparent 54%, transparent 84%, #16081188);
+  }
+  #copy[data-scene='clash'] {
+    top: 14%;
+    bottom: auto;
+  }
+  #ending {
+    margin-top: 0.85svh;
+  }
+}
+@media (max-aspect-ratio: 1/1) and (max-height: 710px) {
+  #copy[data-scene='silence'] {
+    top: 12%;
+  }
+  #ending {
+    font-size: 9px;
+    margin-top: 0;
+  }
+  #copy:is([data-scene='lab'], [data-scene='bridge'], [data-scene='hide']) {
+    bottom: max(8%, 54px);
+  }
+}
+@media (orientation: landscape) and (max-height: 580px) {
+  #copy[data-scene='silence'] {
+    top: 44%;
+  }
+  #copy[data-scene='silence'] #title {
+    font-size: min(5.8vw, 10svh);
+  }
+  #ending {
+    margin-top: 1svh;
+  }
+}
